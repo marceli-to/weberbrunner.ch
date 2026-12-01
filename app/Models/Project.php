@@ -29,6 +29,7 @@ class Project extends Model
 		'description',
 		'meta_description',
 		'city',
+		'keywords',
 		'location_id',
 		'publish',
 		'sort_order',
@@ -37,6 +38,7 @@ class Project extends Model
 	protected $casts = [
 		'number' => 'integer',
 		'publish' => 'boolean',
+		'keywords' => 'array',
 	];
 
 	protected function fullTitle(): Attribute

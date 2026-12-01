@@ -42,6 +42,12 @@ function edit() {
 				</template>
 			</Span>
 		</Grid>
+		<Grid v-if="project.keywords?.length" :cols="6" class="min-h-30 text-md">
+			<Span class="col-span-2 font-semibold border-b-thin border-b-gray flex items-center">Schlagworte</Span>
+			<Span class="col-span-4 border-b-thin border-b-gray py-4">
+				<div v-for="keyword in project.keywords" :key="keyword">{{ keyword }}</div>
+			</Span>
+		</Grid>
 		<div v-for="entry in entries" :key="entry.uuid">
 			<Grid :cols="6" class="min-h-30 text-md">
 				<Span class="col-span-2 font-semibold border-b-thin border-b-gray flex items-center">{{ entry.title }}</Span>

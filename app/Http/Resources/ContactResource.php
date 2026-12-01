@@ -16,6 +16,7 @@ class ContactResource extends JsonResource
 			'address' => $this->address,
 			'phone' => $this->phone,
 			'email' => $this->email,
+			'additional_emails' => $this->additional_emails ?? [],
 			'maps_url' => $this->maps_url,
 			'publish' => $this->publish,
 			'sort_order' => $this->sort_order,

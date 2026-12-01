@@ -34,6 +34,15 @@
                   {{ $contact->email }}
                 </a>
               @endif
+              @foreach($contact->additional_emails ?? [] as $email)
+                <br>
+                <a
+                  href="mailto:{{ $email }}"
+                  aria-label="Senden Sie eine E-Mail an {{ $email }}"
+                  class="hover:no-underline underline-offset-4 lg:underline-offset-6 decoration-1">
+                  {{ $email }}
+                </a>
+              @endforeach
             </p>
 
             @if($contact->maps_url)

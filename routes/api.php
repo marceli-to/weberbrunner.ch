@@ -16,6 +16,7 @@ use App\Http\Controllers\Api\LocationController;
 use App\Http\Controllers\Api\MediaController;
 use App\Http\Controllers\Api\ProjectCategoryController;
 use App\Http\Controllers\Api\ProjectController;
+use App\Http\Controllers\Api\ProjectKeywordController;
 use App\Http\Controllers\Api\ProjectMediaController;
 use App\Http\Controllers\Api\ProjectMetaController;
 use App\Http\Controllers\Api\ProjectTextController;
@@ -119,6 +120,10 @@ Route::prefix('dashboard')
 				Route::delete('/{location}', 'destroy');
 				Route::patch('/{uuid}/restore', 'restore');
 			});
+
+		// Project Keywords
+		Route::get('/projects/keywords', [ProjectKeywordController::class, 'index']);
+		Route::patch('/projects/{project}/keywords', [ProjectKeywordController::class, 'update']);
 
 		// Projects
 		Route::controller(ProjectController::class)

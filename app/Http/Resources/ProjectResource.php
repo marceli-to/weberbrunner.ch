@@ -21,6 +21,7 @@ class ProjectResource extends JsonResource
 			'description' => $this->description,
 			'meta_description' => $this->meta_description,
 			'city' => $this->city,
+			'keywords' => $this->keywords ?? [],
 			'publish' => $this->publish,
 			'sort_order' => $this->sort_order,
 			'location' => new LocationResource($this->whenLoaded('location')),

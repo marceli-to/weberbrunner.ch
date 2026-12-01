@@ -24,6 +24,7 @@ class Contact extends Model
 		'address',
 		'phone',
 		'email',
+		'additional_emails',
 		'maps_url',
 		'publish',
 		'sort_order',
@@ -31,6 +32,7 @@ class Contact extends Model
 
 	protected $casts = [
 		'publish' => 'boolean',
+		'additional_emails' => 'array',
 	];
 
 	public function location(): BelongsTo

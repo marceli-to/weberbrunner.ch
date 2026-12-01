@@ -17,6 +17,7 @@
       <x-slot:info>
         <x-work.info
           :items="$projectInfo"
+          :keywords="$keywords"
           :header="$header"
           :city="$city"
           :isSlideshow="true"
@@ -42,6 +43,7 @@
     <div class="md:col-span-9 md:col-start-4">
       <x-work.info
         :items="$projectInfo"
+        :keywords="$keywords"
         :header="$header"
         :city="$city"
       />

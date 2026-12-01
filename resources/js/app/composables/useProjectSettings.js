@@ -27,8 +27,8 @@ export function useProjectSettings() {
 
 	loadOptions()
 
-	function selectedStatusId() {
-		return project.value?.statuses?.[0]?.id || null
+	function isStatusSelected(id) {
+		return project.value?.statuses?.some(s => s.id === id) || false
 	}
 
 	function isCategorySelected(id) {
@@ -46,12 +46,16 @@ export function useProjectSettings() {
 		}
 	}
 
-	async function selectStatus(id) {
+	async function toggleStatus(id) {
 		const previous = [...project.value.statuses]
-		const status = statuses.value.find(s => s.id === id)
-		project.value.statuses = [status]
+		if (isStatusSelected(id)) {
+			project.value.statuses = project.value.statuses.filter(s => s.id !== id)
+		} else {
+			const status = statuses.value.find(s => s.id === id)
+			project.value.statuses = [...project.value.statuses, status]
+		}
 		try {
-			await projectsApi.syncStatuses(route.params.id, [id])
+			await projectsApi.syncStatuses(route.params.id, project.value.statuses.map(s => s.id))
 		} catch {
 			project.value.statuses = previous
 			toast.error('Fehler beim Speichern')
@@ -78,10 +82,10 @@ export function useProjectSettings() {
 		project,
 		statuses,
 		categories,
-		selectedStatusId,
+		isStatusSelected,
 		isCategorySelected,
 		togglePublish,
-		selectStatus,
+		toggleStatus,
 		toggleCategory,
 	}
 }

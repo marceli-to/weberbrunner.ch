@@ -9,6 +9,7 @@ const props = defineProps({
 	title: { type: String, default: null },
 	closeable: { type: Boolean, default: true },
 	closeOnBackdrop: { type: Boolean, default: false },
+	span: { type: String, default: 'col-start-4 col-span-8' },
 })
 
 const emit = defineEmits(['close'])
@@ -46,7 +47,7 @@ function onBackdropClick(e) {
 
 		<Grid :cols="12">
 
-			<Span class="col-start-4 col-span-8 -mx-20 bg-white border-thin border-black py-20">
+			<Span :class="span" class="-mx-20 bg-white border-thin border-black py-20">
 
 				<!-- Header -->
 				<div

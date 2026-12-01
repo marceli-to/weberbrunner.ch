@@ -20,8 +20,8 @@ class Team extends Component
 	{
 		$query = TeamMember::published()
 			->with(['location', 'image', 'bios'])
-			->orderBy('name')
-			->orderBy('firstname');
+			->orderBy('firstname')
+			->orderBy('name');
 
 		if ($this->location !== 'all') {
 			$query->whereHas('location', fn ($q) => $q->where('slug', $this->location));

@@ -13,5 +13,7 @@ export default {
 	updateMetaDescription: (id, data) => api.patch(`/projects/${id}/meta-description`, data),
 	updateText: (id, data) => api.patch(`/projects/${id}/text`, data),
 	syncCategories: (id, categories) => api.patch(`/projects/${id}/categories`, { categories }),
+	keywords: () => api.get('/projects/keywords'),
+	updateKeywords: (id, keywords) => api.patch(`/projects/${id}/keywords`, { keywords }),
 	syncStatuses: (id, statuses) => api.patch(`/projects/${id}/statuses`, { statuses }),
 }

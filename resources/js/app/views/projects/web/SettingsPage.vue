@@ -5,7 +5,6 @@ import WebLayout from '@/views/projects/components/Layout.vue'
 import Grid from '@/components/ui/grid/Grid.vue'
 import Span from '@/components/ui/grid/Span.vue'
 import Checkbox from '@/components/ui/form/Checkbox.vue'
-import Radio from '@/components/ui/form/Radio.vue'
 import Card from '@/components/ui/Card.vue'
 import CardRow from '@/components/ui/CardRow.vue'
 import PublishToggle from '@/components/ui/form/PublishToggle.vue'
@@ -14,10 +13,10 @@ const {
 	project,
 	statuses,
 	categories,
-	selectedStatusId,
+	isStatusSelected,
 	isCategorySelected,
 	togglePublish,
-	selectStatus,
+	toggleStatus,
 	toggleCategory,
 } = useProjectSettings()
 
@@ -46,13 +45,11 @@ const { canUpdate, canPublish } = useCan()
 					<CardRow
 						v-for="status in statuses"
 						:key="status.id">
-						<Radio
-							:model-value="selectedStatusId()"
-							:value="status.id"
+						<Checkbox
+							:model-value="isStatusSelected(status.id)"
 							:label="status.title"
-							name="status"
 							:disabled="!canUpdate"
-							@update:model-value="selectStatus(status.id)" />
+							@update:model-value="toggleStatus(status.id)" />
 					</CardRow>
 				</Card>
 			</Span>

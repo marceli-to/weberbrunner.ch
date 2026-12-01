@@ -19,6 +19,8 @@ class UpdateContactRequest extends FormRequest
 			'address' => 'required|string',
 			'phone' => 'nullable|string|max:255',
 			'email' => 'nullable|email|max:255',
+			'additional_emails' => 'nullable|array',
+			'additional_emails.*' => 'required|email|max:255',
 			'maps_url' => 'nullable|url|max:2048',
 			'publish' => 'boolean',
 		];
@@ -32,6 +34,9 @@ class UpdateContactRequest extends FormRequest
 			'address.required' => 'Bitte überprüfe die Adresse',
 			'email.email' => 'Bitte überprüfe die E-Mail',
 			'email.max' => 'Bitte überprüfe die E-Mail',
+			'additional_emails.*.required' => 'Bitte überprüfe die E-Mail',
+			'additional_emails.*.email' => 'Bitte überprüfe die E-Mail',
+			'additional_emails.*.max' => 'Bitte überprüfe die E-Mail',
 			'maps_url.url' => 'Bitte überprüfe die Google Maps URL',
 		];
 	}

@@ -18,6 +18,8 @@ import ActionBar from '@/components/ui/form/ActionBar.vue'
 import BackButton from '@/components/ui/BackButton.vue'
 import MediaUploader from '@/components/media/MediaUploader.vue'
 import MediaCard from '@/components/media/MediaCard.vue'
+import Cross from '@/components/icons/Cross.vue'
+import PlusCircle from '@/components/icons/PlusCircle.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -35,6 +37,7 @@ const form = ref({
 	address: '',
 	phone: '',
 	email: '',
+	additional_emails: [],
 	maps_url: '',
 })
 const dirty = ref(false)
@@ -45,6 +48,7 @@ async function fetch() {
 	form.value.address = data.data.address || ''
 	form.value.phone = data.data.phone || ''
 	form.value.email = data.data.email || ''
+	form.value.additional_emails = [...(data.data.additional_emails || [])]
 	form.value.maps_url = data.data.maps_url || ''
 	locationTitle.value = data.data.location?.title || ''
 	locationId.value = data.data.location?.id || null
@@ -64,11 +68,13 @@ load(async () => {
 })
 
 async function handleSubmit() {
+	form.value.additional_emails = form.value.additional_emails.map(e => e.trim()).filter(Boolean)
 	const payload = {
 		company_name: form.value.company_name,
 		address: form.value.address,
 		phone: form.value.phone || null,
 		email: form.value.email || null,
+		additional_emails: form.value.additional_emails,
 		maps_url: form.value.maps_url || null,
 	}
 	let ok
@@ -107,6 +113,14 @@ async function onDeleteImage() {
 	await fetch()
 }
 
+function addEmail() {
+	form.value.additional_emails.push('')
+}
+
+function removeEmail(index) {
+	form.value.additional_emails.splice(index, 1)
+}
+
 function goBack() {
 	router.push({ name: 'office.contacts' })
 }
@@ -142,6 +156,35 @@ function goBack() {
 
 			<Span class="col-span-8 col-start-2">
 				<Input v-model="form.email" type="email" placeholder="E-Mail" :error="get('email')" @focus="clear('email')" />
+			</Span>
+
+			<Span
+				v-for="(email, index) in form.additional_emails"
+				:key="index"
+				class="col-span-8 col-start-2 relative">
+				<Input
+					v-model="form.additional_emails[index]"
+					type="email"
+					placeholder="E-Mail"
+					:error="get(`additional_emails.${index}`)"
+					@focus="clear(`additional_emails.${index}`)" />
+				<button
+					type="button"
+					class="absolute right-10 top-1/2 -translate-y-1/2 cursor-pointer"
+					aria-label="E-Mail entfernen"
+					@click="removeEmail(index)">
+					<Cross class="w-10" />
+				</button>
+			</Span>
+
+			<Span v-if="canUpdate" class="col-span-8 col-start-2">
+				<button
+					type="button"
+					class="flex items-center gap-x-8 text-sm cursor-pointer"
+					@click="addEmail">
+					<PlusCircle class="w-16" />
+					<span>Weitere E-Mail hinzufügen</span>
+				</button>
 			</Span>
 
 			<Span class="col-span-8 col-start-2">

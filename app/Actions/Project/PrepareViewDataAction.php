@@ -23,6 +23,7 @@ class PrepareViewDataAction
 				->toArray(),
 			'header' => $project->categories->sortBy('sort_order')->pluck('title')->filter()->implode(', ') ?: 'weberbrunner architekten',
 			'city' => $project->city,
+			'keywords' => $project->keywords ?? [],
 		];
 	}
 }
