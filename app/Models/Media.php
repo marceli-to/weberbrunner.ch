@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Traits\HasPublishScope;
 use App\Traits\HasUuid;
+use App\Traits\LogsProjectActivity;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -12,7 +13,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
 
 class Media extends Model
 {
-	use HasFactory, HasPublishScope, HasUuid, LogsActivity;
+	use HasFactory, HasPublishScope, HasUuid, LogsActivity, LogsProjectActivity;
 
 	protected $fillable = [
 		'uuid',

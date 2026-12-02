@@ -31,6 +31,7 @@ use App\Http\Controllers\Api\TeamMemberBioController;
 use App\Http\Controllers\Api\TeamMemberController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\ActivityController;
+use App\Http\Controllers\Api\ProjectChangeController;
 use App\Http\Controllers\Api\LandingItemController;
 use App\Http\Controllers\Api\PageTextController;
 use App\Http\Controllers\Api\MasterdataController;
@@ -410,5 +411,9 @@ Route::prefix('dashboard')
 
 		// Activity Log (admin only)
 		Route::get('/activity', [ActivityController::class, 'index']);
+
+		// Project change history (admin + editor)
+		Route::get('/project-changes', [ProjectChangeController::class, 'index']);
+		Route::get('/project-changes/people', [ProjectChangeController::class, 'people']);
 
 	});

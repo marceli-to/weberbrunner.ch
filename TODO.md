@@ -8,13 +8,14 @@ Branch: `feature/project-keywords-contact-emails`
 
 - [x] **1. Several statuses per project.** The client wants "Projekt" assigned to every project, alongside "in Bearbeitung" or "realisiert".
 	- Dashboard: statuses are now checkboxes, like categories (`useProjectSettings.js`, `web/SettingsPage.vue`). The backend and website filter already supported several.
-	- [ ] Ask the client: should "Projekt" stay in the public filter? Once every project has it, filtering by it shows all projects. Kept for now.
+	- [x] "Projekt" stays in the public filter (decided, no change needed).
 - [x] **2. Free keywords above the Stammdaten.** Five terms per project, no fixed label.
 	- `projects.keywords` (JSON), `PATCH projects/{uuid}/keywords`, suggestions via `GET projects/keywords`.
 	- Dashboard: "Schlagworte" section on the Stammdaten page, with autocomplete from existing keywords.
 	- Website: shown at the top of the project info box, one per line.
 - [x] **3. Filter or sort projects by publiziert / nicht publiziert.**
-	- Dashboard project list: funnel icon in the publish column opens a lightbox with Alle Arbeiten / Publiziert / Nicht publiziert. The funnel turns black while a filter is active; the choice is remembered per browser.
+	- Dashboard project list: "Filter" link above the list opens a lightbox with Alle Arbeiten / Publiziert / Nicht publiziert. An active filter is named in the link ("Filter: Publiziert"); the choice is remembered per browser.
+	- Clicking the dot in the publish column header sorts by publish status (empty ring: not sorted, grey: unpublished first, green: published first).
 
 ### Team
 
@@ -31,12 +32,17 @@ Branch: `feature/project-keywords-contact-emails`
 
 ### Berechtigungen
 
-- [ ] **6. Finer permissions.** Authors have accidentally changed published projects, but they should keep the freedom to edit.
-	- Proposed instead of a hard lock (sent to the client, waiting for their answer):
-		- [ ] Warning banner on every edit page of a published project: "Dieses Projekt ist publiziert – Änderungen sind sofort online sichtbar." (~2–3 h)
-		- [ ] Change history per project, with undo for admins, built on the activity log. Undo for text fields, title, masterdata, categories and statuses; blocks and slider changes shown only. (~1–1.5 days)
-	- Later, only if still needed: drafts with an approval step (5+ days).
+- [ ] **6. Finer permissions → change history.** Authors have accidentally changed published projects, but they should keep the freedom to edit.
+	- Client (2 December 2026): she and Elise would like a "Mitteilungszentrale" to see recent changes and follow the history, because changes were only noticed by chance on the website. Quoted ~1.5–2 days, ~2–3 days with an email summary.
+	- [x] Branch `feature/change-history`: "Änderungen" page in the dashboard (admins + editors). Changes are grouped by person and project (within 30 minutes) and show what changed (old → new, long texts expandable). Filters: only published projects (default, remembered), person. "Ältere Änderungen laden" pages back.
+	- [x] "Letzte Änderungen" on each project page (last 3 groups) with a link to the full list filtered to that project.
+	- [x] Logging gaps closed: statuses, categories, Stammdaten values and visibility, content blocks, block links. Project `sort_order` changes are no longer logged.
+	- [x] `activity_log.project_id` links every entry to its project (backfilled for existing project and image entries).
+	- [ ] Client to confirm: email summary daily, weekly or not at all, and to whom.
+	- Later, if wanted: undo for admins; the same history for team, jobs, publications.
 
 ### Deploy
 
-- [ ] Run the migrations `add_keywords_to_projects_table` and `add_additional_emails_to_contacts_table`.
+- [ ] Deploy everything together once point 6 is done.
+- [ ] Merge `feature/change-history` (branched from `feature/project-keywords-contact-emails`).
+- [ ] Run the migrations `add_keywords_to_projects_table`, `add_additional_emails_to_contacts_table` and `add_project_id_to_activity_log_table` (the last one backfills the existing log).

@@ -3,6 +3,7 @@
 namespace App\Actions\Project;
 
 use App\Actions\Media\AttachAction as AttachMediaAction;
+use App\Actions\ProjectChange\SyncRelationAction;
 use App\Models\Project;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -28,11 +29,11 @@ class UpdateAction
 			$project->update($data);
 
 			if ($hasCategories) {
-				$project->categories()->sync($categories);
+				(new SyncRelationAction)->execute($project, 'categories', $categories);
 			}
 
 			if ($hasStatuses) {
-				$project->statuses()->sync($statuses);
+				(new SyncRelationAction)->execute($project, 'statuses', $statuses);
 			}
 
 			if (!empty($media)) {

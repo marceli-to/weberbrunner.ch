@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Traits\HasBlocks;
 use App\Traits\HasPublishScope;
 use App\Traits\HasUuid;
+use App\Traits\LogsProjectActivity;
 use App\Traits\Sortable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -18,7 +19,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
 
 class Project extends Model
 {
-	use HasBlocks, HasFactory, HasPublishScope, HasUuid, LogsActivity, Sortable, SoftDeletes;
+	use HasBlocks, HasFactory, HasPublishScope, HasUuid, LogsActivity, LogsProjectActivity, Sortable, SoftDeletes;
 
 	protected $fillable = [
 		'priority',
@@ -85,6 +86,8 @@ class Project extends Model
 	{
 		return LogOptions::defaults()
 			->logAll()
-			->logOnlyDirty();
+			->logExcept(['sort_order', 'updated_at'])
+			->logOnlyDirty()
+			->dontSubmitEmptyLogs();
 	}
 }

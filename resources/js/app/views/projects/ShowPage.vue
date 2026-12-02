@@ -12,6 +12,7 @@ import ProjectImages from '@/views/projects/components/ImageGrid.vue'
 import ProjectMasterData from '@/views/projects/components/MasterData.vue'
 import ProjectText from '@/views/projects/components/TextCards.vue'
 import TitleLightbox from '@/views/projects/components/TitleLightbox.vue'
+import RecentChanges from '@/views/projects/components/RecentChanges.vue'
 
 const router = useRouter()
 const { project, fetch } = useProject()
@@ -61,6 +62,10 @@ function goBack() {
 
 		<Span class="col-span-8 col-start-2">
 			<ProjectMasterData :project="project" />
+		</Span>
+
+		<Span v-if="canUpdate" class="col-span-8 col-start-2">
+			<RecentChanges :project="project" />
 		</Span>
 
 	</Grid>

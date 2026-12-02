@@ -33,6 +33,7 @@ import OfficeJuryForm from '@/views/office/jury/FormPage.vue'
 import OfficeAwards from '@/views/office/awards/IndexPage.vue'
 import OfficeAwardsForm from '@/views/office/awards/FormPage.vue'
 import SettingsIndex from '@/views/settings/IndexPage.vue'
+import ChangesIndex from '@/views/changes/IndexPage.vue'
 import ProfileIndex from '@/views/profile/IndexPage.vue'
 
 const EDITOR = ['admin', 'editor']
@@ -257,6 +258,12 @@ const routes = [
     name: 'awards.edit',
     component: OfficeAwardsForm,
     meta: { title: 'Auszeichnungen', navSection: 'office', navParent: 'office.awards', roles: EDITOR },
+  },
+  {
+    path: '/dashboard/aenderungen',
+    name: 'changes.index',
+    component: ChangesIndex,
+    meta: { title: 'Änderungen', navSection: 'main', navLabel: 'Änderungen', navOrder: 25, roles: EDITOR },
   },
   {
     path: '/dashboard/voreinstellungen',

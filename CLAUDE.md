@@ -101,6 +101,7 @@ Special:
 - `media/upload` (POST), `media/{media}/teaser` (PATCH)
 - `sections?type=award|jury|talk` — filtered index
 - `activity` — admin-only activity log
+- `project-changes` (GET, admin + editor) — readable project change history; filters `project` (uuid), `causer`, `published`, cursor `before`. `project-changes/people` lists who made changes.
 
 ### Polymorphic Media
 
@@ -117,6 +118,8 @@ All models except Media, ProjectAttribute, TeamMemberBio.
 ### Activity Logging
 
 All models use Spatie `LogsActivity` with `logAll()->logOnlyDirty()`.
+
+Project history: `activity_log.project_id` ties entries to a project. Project, Media, Block and BlockLink set it via the `LogsProjectActivity` trait. Pivot changes (statuses, categories, Stammdaten) are logged by hand through `App\Actions\ProjectChange\LogAction`. `ProjectChange\DescribeAction` turns entries into German lines for the "Änderungen" page.
 
 <skills_system priority="1">
 
