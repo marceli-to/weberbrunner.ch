@@ -34,8 +34,8 @@ Branch: `feature/project-keywords-contact-emails`
 
 - [ ] **6. Finer permissions → change history.** Authors have accidentally changed published projects, but they should keep the freedom to edit.
 	- Client (2 December 2026): she and Elise would like a "Mitteilungszentrale" to see recent changes and follow the history, because changes were only noticed by chance on the website. Quoted ~1.5–2 days, ~2–3 days with an email summary.
-	- [x] Branch `feature/change-history`: "Änderungen" page in the dashboard (admins + editors). Changes are grouped by person and project (within 30 minutes) and show what changed (old → new, long texts expandable). Filters: only published projects (default, remembered), person. "Ältere Änderungen laden" pages back.
-	- [x] "Letzte Änderungen" on each project page (last 3 groups) with a link to the full list filtered to that project.
+	- [x] Branch `feature/change-history`: "Änderungen" page in the dashboard (admins + editors). Changes are grouped per day (collapsible, closed by default), then by person and project (within 30 minutes), showing what changed (old → new, long texts expandable, all file names listed). "Filter" link with lightbox: only published projects (default, remembered) or all, and person. "Ältere Änderungen laden" pages back.
+	- [x] "Letzte Änderungen" card on each project page (last 5 groups, one row each) with a link to the full list filtered to that project.
 	- [x] Logging gaps closed: statuses, categories, Stammdaten values and visibility, content blocks, block links. Project `sort_order` changes are no longer logged.
 	- [x] `activity_log.project_id` links every entry to its project (backfilled for existing project and image entries).
 	- [ ] Client to confirm: email summary daily, weekly or not at all, and to whom.
