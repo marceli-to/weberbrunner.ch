@@ -18,6 +18,7 @@ SCHEDULED JOBS (defined in routes/console.php)
   media:cleanup                — daily        — deletes temp/ files older than 24h
   media:purge-orphans --force  — weekly       — deletes uploads/ files with no DB record
   activitylog:clean --days=90  — monthly      — prunes Spatie activity log
+  project-changes:send-summary — Mon 07:00    — emails last week's project changes to PROJECT_CHANGES_SUMMARY_TO
 
 
 BACKFILL (run once after deploy)
