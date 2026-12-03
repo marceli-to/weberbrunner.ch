@@ -38,7 +38,7 @@ Branch: `feature/project-keywords-contact-emails`
 	- [x] "Letzte Änderungen" card on each project page (last 5 groups, one row each) with a link to the full list filtered to that project.
 	- [x] Logging gaps closed: statuses, categories, Stammdaten values and visibility, content blocks, block links. Project `sort_order` changes are no longer logged.
 	- [x] `activity_log.project_id` links every entry to its project (backfilled for existing project and image entries).
-	- [x] Weekly email summary: `project-changes:send-summary`, Mondays 07:00 (Europe/Zurich), covering the previous Monday–Sunday. Grouped per project (published first), with who changed it and the merged changes. Sends nothing when there were no changes. Recipients in `PROJECT_CHANGES_SUMMARY_TO` (comma-separated).
+	- [x] Weekly email summary: `project-changes:send-summary`, Mondays 07:00 (Europe/Zurich), covering the previous Monday–Sunday. Grouped per project (published first), with who changed it and the merged changes. Sends nothing when there were no changes. Recipients in `PROJECT_CHANGES_SUMMARY_TO` (comma-separated). Header with symbol and both wordmarks, embedded as PNGs (`resources/images/mail/`). Tested in MailHog.
 	- [ ] Client to confirm the recipient address(es).
 	- Later, if wanted: undo for admins; the same history for team, jobs, publications.
 
@@ -46,5 +46,5 @@ Branch: `feature/project-keywords-contact-emails`
 
 - [ ] Deploy everything together once point 6 is done.
 - [ ] Merge `feature/change-history` (branched from `feature/project-keywords-contact-emails`).
-- [ ] Set `PROJECT_CHANGES_SUMMARY_TO` and check the production mail settings (`MAIL_*`); test with `php artisan project-changes:send-summary`.
+- [ ] Set `PROJECT_CHANGES_SUMMARY_TO` and the production mail settings (`MAIL_*`; `MAIL_FROM_ADDRESS` is still `hello@example.com`). No mail has been sent from this app before. Test with `php artisan project-changes:send-summary`.
 - [ ] Run the migrations `add_keywords_to_projects_table`, `add_additional_emails_to_contacts_table` and `add_project_id_to_activity_log_table` (the last one backfills the existing log).
