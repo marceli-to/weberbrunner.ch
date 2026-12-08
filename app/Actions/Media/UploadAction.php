@@ -2,6 +2,7 @@
 
 namespace App\Actions\Media;
 
+use App\Support\FileName;
 use App\Support\ImageDownsizer;
 use App\Support\ImageUrlSigner;
 use Illuminate\Http\UploadedFile;
@@ -49,7 +50,7 @@ class UploadAction
 		return [
 			'uuid' => Str::uuid()->toString(),
 			'file' => $filename,
-			'original_name' => $file->getClientOriginalName(),
+			'original_name' => FileName::clean($file->getClientOriginalName()),
 			'mime_type' => $file->getMimeType(),
 			'size' => $size,
 			'width' => $width,

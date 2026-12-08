@@ -62,11 +62,11 @@ function timeRange() {
 		<div v-for="(line, index) in group.lines" :key="index">
 			<Grid :cols="12" class="min-h-30 text-md">
 
-				<Span class="col-span-4 font-semibold border-b-thin border-b-gray flex items-center py-4">
+				<Span class="col-span-4 font-semibold border-b-thin border-b-gray flex items-start py-4">
 					{{ line.label }}<template v-if="line.kind === 'event' && line.values.length > 1"> ({{ line.values.length }})</template>
 				</Span>
 
-				<Span class="col-span-8 border-b-thin border-b-gray flex items-center py-4 min-w-0">
+				<Span class="col-span-8 border-b-thin border-b-gray flex items-start py-4 min-w-0">
 
 					<span v-if="line.kind === 'event'">{{ line.values.join(', ') }}</span>
 

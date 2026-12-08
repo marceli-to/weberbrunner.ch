@@ -7,6 +7,7 @@ use App\Models\BlockLink;
 use App\Models\Location;
 use App\Models\Media;
 use App\Models\Project;
+use App\Support\FileName;
 use Spatie\Activitylog\Models\Activity;
 
 class DescribeAction
@@ -18,7 +19,7 @@ class DescribeAction
 		'priority' => 'Priorität',
 		'location_id' => 'Standort',
 		'keywords' => 'Schlagworte',
-		'short_description' => 'Zum Projekt',
+		'short_description' => 'Text Zum Projekt',
 		'description' => 'Erläuterung Projekt',
 		'meta_description' => 'Meta Description',
 	];
@@ -107,7 +108,7 @@ class DescribeAction
 
 	private function media(Activity $activity, array $old, array $new): array
 	{
-		$name = $new['original_name'] ?? $old['original_name'] ?? $activity->subject?->original_name;
+		$name = FileName::clean($new['original_name'] ?? $old['original_name'] ?? $activity->subject?->original_name);
 		$mime = $new['mime_type'] ?? $old['mime_type'] ?? $activity->subject?->mime_type;
 		$noun = str_starts_with((string) $mime, 'image/') ? 'Bild' : 'Datei';
 

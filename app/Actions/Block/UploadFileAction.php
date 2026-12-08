@@ -3,6 +3,7 @@
 namespace App\Actions\Block;
 
 use App\Models\Block;
+use App\Support\FileName;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
 
@@ -19,7 +20,7 @@ class UploadFileAction
 		$block->media()->create([
 			'uuid' => Str::uuid()->toString(),
 			'file' => 'uploads/' . $filename,
-			'original_name' => $file->getClientOriginalName(),
+			'original_name' => FileName::clean($file->getClientOriginalName()),
 			'mime_type' => $file->getMimeType(),
 			'size' => $file->getSize(),
 			'sort_order' => ($block->media()->max('sort_order') ?? -1) + 1,
