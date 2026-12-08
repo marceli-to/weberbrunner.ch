@@ -13,7 +13,7 @@
 					<tr>
 						<td style="padding-bottom:32px;">
 							<div style="padding-bottom:16px;border-bottom:1px solid #000000;">
-								<img src="{{ $message->embed(resource_path('images/mail/symbol.png')) }}" width="24" height="24" alt="" style="display:block;border:0;">
+								<img src="{{ $message->embed(resource_path('images/mail/symbol.png')) }}" width="24" height="24" alt="" style="display:block;width:24px;height:24px;border:0;">
 							</div>
 						</td>
 					</tr>
