@@ -32,19 +32,19 @@ Branch: `feature/project-keywords-contact-emails`
 
 ### Berechtigungen
 
-- [ ] **6. Finer permissions → change history.** Authors have accidentally changed published projects, but they should keep the freedom to edit.
+- [x] **6. Finer permissions → change history.** Authors have accidentally changed published projects, but they should keep the freedom to edit.
 	- Client (2 December 2026): she and Elise would like a "Mitteilungszentrale" to see recent changes and follow the history, because changes were only noticed by chance on the website. Quoted ~1.5–2 days, ~2–3 days with an email summary.
 	- [x] Branch `feature/change-history`: "Änderungen" page in the dashboard (admins + editors). Changes are grouped per day (collapsible, closed by default), then by person and project (within 30 minutes), showing what changed (old → new, long texts expandable, all file names listed). "Filter" link with lightbox: only published projects (default, remembered) or all, and person. "Ältere Änderungen laden" pages back.
 	- [x] "Letzte Änderungen" card on each project page (last 5 groups, one row each) with a link to the full list filtered to that project.
 	- [x] Logging gaps closed: statuses, categories, Stammdaten values and visibility, content blocks, block links. Project `sort_order` changes are no longer logged.
 	- [x] `activity_log.project_id` links every entry to its project (backfilled for existing project and image entries).
 	- [x] Weekly email summary: `project-changes:send-summary`, Mondays 07:00 (Europe/Zurich), covering the previous Monday–Sunday. Grouped per project (published first), with who changed it and the merged changes. Sends nothing when there were no changes. Recipients in `PROJECT_CHANGES_SUMMARY_TO` (comma-separated). Header with symbol and both wordmarks, embedded as PNGs (`resources/images/mail/`). Tested in MailHog.
-	- [ ] Client to confirm the recipient address(es).
+	- [x] Recipient confirmed: publikation@wbp-architektur.de.
 	- Later, if wanted: undo for admins; the same history for team, jobs, publications.
 
 ### Deploy
 
 - [ ] Deploy everything together once point 6 is done.
-- [ ] Merge `feature/change-history` (branched from `feature/project-keywords-contact-emails`).
-- [ ] Set `PROJECT_CHANGES_SUMMARY_TO` and the production mail settings (`MAIL_*`; `MAIL_FROM_ADDRESS` is still `hello@example.com`). No mail has been sent from this app before. Test with `php artisan project-changes:send-summary`.
+- [x] Merge `feature/change-history` into `master` (8 December 2026, pushed).
+- [ ] Set `PROJECT_CHANGES_SUMMARY_TO=publikation@wbp-architektur.de` and the production mail settings (`MAIL_*`; `MAIL_FROM_ADDRESS` is still `hello@example.com`). No mail has been sent from this app before. Test with `php artisan project-changes:send-summary`.
 - [ ] Run the migrations `add_keywords_to_projects_table`, `add_additional_emails_to_contacts_table` and `add_project_id_to_activity_log_table` (the last one backfills the existing log).
