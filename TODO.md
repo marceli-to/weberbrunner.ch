@@ -38,13 +38,18 @@ Branch: `feature/project-keywords-contact-emails`
 	- [x] "Letzte Änderungen" card on each project page (last 5 groups, one row each) with a link to the full list filtered to that project.
 	- [x] Logging gaps closed: statuses, categories, Stammdaten values and visibility, content blocks, block links. Project `sort_order` changes are no longer logged.
 	- [x] `activity_log.project_id` links every entry to its project (backfilled for existing project and image entries).
-	- [x] Weekly email summary: `project-changes:send-summary`, Mondays 07:00 (Europe/Zurich), covering the previous Monday–Sunday. Grouped per project (published first), with who changed it and the merged changes. Sends nothing when there were no changes. Recipients in `PROJECT_CHANGES_SUMMARY_TO` (comma-separated). Header with symbol and both wordmarks, embedded as PNGs (`resources/images/mail/`). Tested in MailHog.
+	- [x] Weekly email summary: `project-changes:send-summary`, Mondays 07:00 (Europe/Zurich), covering the previous Monday–Sunday. Grouped per project (published first), with who changed it and the merged changes. Sends nothing when there were no changes. Recipients in `PROJECT_CHANGES_SUMMARY_TO` (comma-separated). Header with the symbol only (48px, embedded PNG). Each project links to its dashboard page. Long texts only say "geändert". Tested in MailHog and Apple Mail.
 	- [x] Recipient confirmed: publikation@wbp-architektur.de.
+	- [x] "Zum Projekt" is labelled "Text Zum Projekt" in the history and email. Change rows are top-aligned.
+	- [x] Garbled file names (`┬⌐` for `©`, from names read as CP437) are repaired: migration `repair_garbled_media_names` for stored names, `App\Support\FileName::clean()` on upload and in the history.
 	- Later, if wanted: undo for admins; the same history for team, jobs, publications.
 
 ### Deploy
 
-- [ ] Deploy everything together once point 6 is done.
-- [x] Merge `feature/change-history` into `master` (8 December 2026, pushed).
-- [ ] Set `PROJECT_CHANGES_SUMMARY_TO=publikation@wbp-architektur.de` and the production mail settings (`MAIL_*`; `MAIL_FROM_ADDRESS` is still `hello@example.com`). No mail has been sent from this app before. Test with `php artisan project-changes:send-summary`.
-- [ ] Run the migrations `add_keywords_to_projects_table`, `add_additional_emails_to_contacts_table` and `add_project_id_to_activity_log_table` (the last one backfills the existing log).
+- [x] Deployed (8 December 2026): migrations run, `PROJECT_CHANGES_SUMMARY_TO` and production mail settings set, scheduler cron running every minute (`/usr/local/php84/bin/php artisan schedule:run`).
+- [ ] Check that the first weekly summary arrives at publikation@wbp-architektur.de (Monday 14 December 2026, 07:00). If not, see `storage/logs/laravel.log`.
+- [ ] Then send Sophie the summary of the changes (draft on the desktop: `mail-sophie-anpassungen.txt`).
+
+### Later
+
+- Three tests fail and did before these changes: `ProjectBlockTest` and `PublicationBlockTest` "it deletes a block", `ProjectTest` "it creates a project with categories and statuses".
