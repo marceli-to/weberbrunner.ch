@@ -13,6 +13,7 @@ Laravel 12 headless CMS with Vue 3 (Inertia) dashboard. API-only backend, Blade 
 
 - **Indentation:** 1 tab everywhere (Blade, PHP, CSS, JS, Vue)
 - **No docstrings/comments** unless logic is non-obvious
+- Permission guards (`canCreate/canUpdate/canDelete/canReorder/canUpload`, `draggable`, `deletable`) go on a wrapping `<template v-if>`, not on the element, for leaves and containers alike. Don't touch props that merely start with "can" (`cancelLabel`). After bulk edits run `npx vite build` to catch mis-nested `</template>`.
 
 ## Architecture
 
@@ -78,6 +79,8 @@ Exceptions:
 - `UserPolicy` restricts viewAny/view to admin+editor only.
 - `MediaPolicy` lets editors delete media attached to a TeamMember (portraits) or a Project (Arbeiten images), so they can replace them.
 
+- DataHub roles come from the client's "Mitarbeitende Zugang DataHub" sheet: A → admin, B → editor, C → viewer. `app:assign-user-roles` (dry run by default, `--force` writes; branch feature/frontend-rbac) embeds the list. Local seeded emails differ from production: verify real production emails before `--force`, or seeded admins get demoted to viewer.
+
 ### API Routes
 
 All under `POST /api/dashboard/` with `['web', 'auth']` middleware.
@@ -122,69 +125,3 @@ All models use Spatie `LogsActivity` with `logAll()->logOnlyDirty()`.
 Project history: `activity_log.project_id` ties entries to a project. Project, Media, Block and BlockLink set it via the `LogsProjectActivity` trait. Pivot changes (statuses, categories, Stammdaten) are logged by hand through `App\Actions\ProjectChange\LogAction`. `ProjectChange\DescribeAction` turns entries into German lines for the "Änderungen" page.
 
 <skills_system priority="1">
-
-## Available Skills
-
-<!-- SKILLS_TABLE_START -->
-<usage>
-When users ask you to perform tasks, check if any of the available skills below can help complete the task more effectively. Skills provide specialized capabilities and domain knowledge.
-
-How to use skills:
-- Invoke: `skillkit read <skill-name>` or `npx skillkit read <skill-name>`
-- The skill content will load with detailed instructions on how to complete the task
-- Base directory provided in output for resolving bundled resources (references/, scripts/, assets/)
-
-Usage notes:
-- Only use skills listed in <available_skills> below
-- Do not invoke a skill that is already loaded in your context
-- Each skill invocation is stateless
-</usage>
-
-<available_skills>
-
-<skill>
-<name>ascii</name>
-<description>No description available</description>
-<location>project</location>
-</skill>
-
-<skill>
-<name>class</name>
-<description>No description available</description>
-<location>project</location>
-</skill>
-
-<skill>
-<name>er</name>
-<description>No description available</description>
-<location>project</location>
-</skill>
-
-<skill>
-<name>flowchart</name>
-<description>No description available</description>
-<location>project</location>
-</skill>
-
-<skill>
-<name>sequence</name>
-<description>No description available</description>
-<location>project</location>
-</skill>
-
-<skill>
-<name>skillkit-45f018b8-6e2a-4b5b-9c2e-44e1a76d95cb</name>
-<description>No description available</description>
-<location>project</location>
-</skill>
-
-<skill>
-<name>themes</name>
-<description>No description available</description>
-<location>project</location>
-</skill>
-
-</available_skills>
-<!-- SKILLS_TABLE_END -->
-
-</skills_system>
